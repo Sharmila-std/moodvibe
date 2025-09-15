@@ -111,27 +111,28 @@ const JournalEntry: React.FC = () => {
   const randomQuote = inspirationalQuotes[Math.floor(Math.random() * inspirationalQuotes.length)];
 
   return (
-    <div className="max-w-7xl mx-auto">
+    <div className="max-w-7xl mx-auto journal-log-bg">
       <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold text-gray-800 mb-4">My Journal</h2>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+        <h2 className="text-4xl font-bold text-black mb-4">My Journal</h2>
+        <p className="text-lg text-black max-w-2xl mx-auto">
           Capture your thoughts, dreams, and daily reflections in your personal journal ✍️
         </p>
       </div>
 
       {/* Inspirational Quote */}
-      <div className="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-6 mb-8 border border-purple-200">
-        <p className="text-center text-purple-700 italic font-medium">"{randomQuote}"</p>
+      <div className="bg-white/10 rounded-2xl p-6 mb-8 border border-white-10">
+
+        <p className="text-center font-bold text-black italic font-medium">"{randomQuote}"</p>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-8">
         {/* Journal Entries List */}
         <div className="lg:col-span-1">
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
             {/* Search and New Entry */}
             <div className="space-y-4 mb-6">
               <div className="relative">
-                <Search className="w-5 h-5 absolute left-3 top-3 text-gray-400" />
+                <Search className="w-5 h-5 absolute left-3 top-3 text-black" />
                 <input
                   type="text"
                   placeholder="Search entries..."
@@ -153,7 +154,7 @@ const JournalEntry: React.FC = () => {
             {/* Entries List */}
             <div className="space-y-3 max-h-96 overflow-y-auto">
               {filteredEntries.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-8 text-black">
                   <Book className="w-12 h-12 mx-auto mb-4 opacity-50" />
                   <p>No journal entries yet.</p>
                   <p className="text-sm">Start writing your story!</p>
@@ -205,7 +206,7 @@ const JournalEntry: React.FC = () => {
 
         {/* Journal Editor/Viewer */}
         <div className="lg:col-span-2">
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl shadow-lg border border-white/50 min-h-[600px] relative overflow-hidden">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl shadow-lg border border-white/50 min-h-[600px] relative overflow-hidden">
             {/* Decorative Background Pattern */}
             <div className="absolute inset-0 opacity-5">
               <div className="absolute top-4 left-4">

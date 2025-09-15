@@ -135,7 +135,7 @@ const HappinessChallenge: React.FC = () => {
   const todaysSuggestion = getTodaySuggestion();
 
   return (
-    <div className="max-w-6xl mx-auto relative">
+    <div className="max-w-6xl mx-auto happy-log-bg">
       {/* Confetti Effect */}
       {showConfetti && (
         <div className="fixed inset-0 pointer-events-none z-50">
@@ -157,8 +157,8 @@ const HappinessChallenge: React.FC = () => {
       )}
 
       <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold text-gray-800 mb-4">30 Day Happiness Challenge</h2>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+        <h2 className="text-4xl font-bold text-white mb-4">30 Day Happiness Challenge</h2>
+        <p className="text-lg text-white max-w-2xl mx-auto">
           Small daily actions that bring joy and positivity to your life ✨
         </p>
       </div>
@@ -168,7 +168,7 @@ const HappinessChallenge: React.FC = () => {
         <div className="bg-gradient-to-r from-yellow-400 to-orange-400 text-white rounded-2xl p-6 shadow-lg">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-yellow-100">Progress</p>
+              <p className="text-white">Progress</p>
               <p className="text-2xl font-bold">{percentage}%</p>
             </div>
             <Star className="w-8 h-8" />
@@ -213,12 +213,15 @@ const HappinessChallenge: React.FC = () => {
       </div>
 
       {/* Today's Suggestion */}
-      <div className="bg-gradient-to-r from-blue-100 via-purple-100 to-pink-100 rounded-2xl p-6 mb-8 border border-blue-200">
+      
+      <div className="bg-white/10 rounded-2xl p-6 mb-8">
+
+
         <div className="text-center">
-          <h3 className="text-xl font-bold text-gray-800 mb-2">🌟 Today's Happiness Task</h3>
+          <h3 className="text-xl font-bold text-white mb-2">🌟 Today's Happiness Task</h3>
           <div className="flex items-center justify-center space-x-3">
             <span className="text-3xl">{todaysSuggestion.emoji}</span>
-            <p className="text-lg text-gray-700 font-medium">{todaysSuggestion.task}</p>
+            <p className="text-lg text-white font-medium">{todaysSuggestion.task}</p>
           </div>
           <button
             onClick={() => toggleDay(todaysSuggestion.day)}
@@ -234,9 +237,9 @@ const HappinessChallenge: React.FC = () => {
       </div>
 
       {/* Challenge Grid */}
-      <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50 mb-8">
+      <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50 mb-8">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-2xl font-bold text-gray-800">All Challenges</h3>
+          <h3 className="text-2xl font-bold text-white">All Challenges</h3>
           <button
             onClick={resetChallenge}
             className="flex items-center space-x-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"

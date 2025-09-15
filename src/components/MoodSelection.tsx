@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Music, Film, Sparkles } from 'lucide-react';
 
+
+
 interface MoodSelectionProps {
   onNavigate: (section: string) => void;
 }
@@ -92,9 +94,9 @@ const MoodSelection: React.FC<MoodSelectionProps> = ({ onNavigate }) => {
             ← Back to mood selection
           </button>
 
-          <div className="text-center mb-8">
+          <div className="text-center mb-8 joke-log-bg">
             <div className="text-8xl mb-4 animate-pulse">{mood?.emoji}</div>
-            <h2 className="text-4xl font-bold text-gray-800 mb-4">
+            <h2 className="text-4xl font-bold text-white mb-4">
               Feeling {selectedMood}
             </h2>
             <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 mb-8 shadow-lg">
@@ -105,16 +107,34 @@ const MoodSelection: React.FC<MoodSelectionProps> = ({ onNavigate }) => {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 mb-8">
-            {/* Music Recommendation */}
+
+            {/* Music Recommendation with Spotify link */}
             <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
               <div className="flex items-center mb-4">
                 <Music className="w-6 h-6 text-purple-600 mr-2" />
                 <h3 className="text-xl font-semibold text-gray-800">Music for You</h3>
               </div>
-              <p className="text-gray-700">
-                🎵 {musicRecommendations[selectedMood as keyof typeof musicRecommendations]}
-              </p>
+              <a
+                href={`https://open.spotify.com/search/${encodeURIComponent(
+                  musicRecommendations[selectedMood as keyof typeof musicRecommendations]
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 rounded-lg shadow-md transition-all duration-200"
+              >
+                <span>🎵 {musicRecommendations[selectedMood as keyof typeof musicRecommendations]}</span>
+                {/* Inline Spotify SVG */}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-5 h-5"
+                  viewBox="0 0 168 168"
+                  fill="currentColor"
+                >
+                  <path d="M84 0C37.583 0 0 37.583 0 84s37.583 84 84 84 84-37.583 84-84-37.583-84-84-84zm38.1 121.2c-1.2 1.9-3.8 2.5-5.7 1.3-15.6-9.6-35.3-11.8-58.5-6.5-2.2.5-4.5-1-5-3.2-.5-2.2 1-4.5 3.2-5 26-6.3 48.4-4 66.3 7.2 1.9 1.2 2.5 3.8 1.3 5.7zm7.6-18.5c-1.5 2.5-4.7 3.3-7.1 1.8-17.9-11-45.2-14.2-66.5-7.9-2.8.7-5.8-1-6.5-3.8-.7-2.8 1-5.8 3.8-6.5 25.7-6.3 57.3-3 76.2 9 2.4 1.5 3.2 4.7 1.8 7.4zm1.1-19.8c-21.2-12.9-56.4-14.1-74.1-7.9-3.4 1-7-1-8-4.4-1-3.4 1-7 4.4-8 20.9-6.1 60.1-4.7 83.3 9 3 1.8 4 5.9 2.2 8.9-1.8 3-5.9 4-8.9 2.3z"/>
+                </svg>
+              </a>
             </div>
+
 
             {/* Movie Recommendation */}
             <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
@@ -166,10 +186,10 @@ const MoodSelection: React.FC<MoodSelectionProps> = ({ onNavigate }) => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto logo-log-bg">
       <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold text-gray-800 mb-4">How are you feeling today?</h2>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+        <h2 className="text-4xl font-bold text-white mb-4">How are you feeling today?</h2>
+        <p className="text-lg text-white max-w-2xl mx-auto">
           Select the mood that best represents how you're feeling right now. 
           We'll provide personalized recommendations just for you! ✨
         </p>
@@ -180,7 +200,7 @@ const MoodSelection: React.FC<MoodSelectionProps> = ({ onNavigate }) => {
           <button
             key={mood.name}
             onClick={() => handleMoodSelect(mood)}
-            className="group bg-white/60 backdrop-blur-sm rounded-3xl p-8 shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 border border-white/50 hover:border-white/80"
+            className="group bg-white/10 backdrop-blur-sm rounded-3xl p-8 shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 border border-white/50 hover:border-white/80"
             style={{
               animationDelay: `${index * 0.1}s`
             }}
@@ -188,7 +208,7 @@ const MoodSelection: React.FC<MoodSelectionProps> = ({ onNavigate }) => {
             <div className="text-6xl mb-4 group-hover:scale-110 transition-transform duration-200">
               {mood.emoji}
             </div>
-            <h3 className="text-xl font-semibold text-gray-800 group-hover:text-gray-900">
+            <h3 className="text-xl font-semibold text-white group-hover:text-gray-900">
               {mood.name}
             </h3>
             <div className={`w-full h-1 bg-gradient-to-r ${mood.color} rounded-full mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200`} />
@@ -197,7 +217,7 @@ const MoodSelection: React.FC<MoodSelectionProps> = ({ onNavigate }) => {
       </div>
 
       <div className="text-center mt-12">
-        <p className="text-gray-500 italic">
+        <p className="text-white italic">
           "The best time to plant a tree was 20 years ago. The second best time is now." 🌱
         </p>
       </div>

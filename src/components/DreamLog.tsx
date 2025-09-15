@@ -124,31 +124,34 @@ const DreamLog: React.FC = () => {
   const mostCommonDream = Object.keys(stats).reduce((a, b) => stats[a] > stats[b] ? a : b, '');
   const recallRate = totalEntries > 0 ? Math.round(((totalEntries - (stats["Don't Remember"] || 0)) / totalEntries) * 100) : 0;
 
+  
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto dream-log-bg relative">
       <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold text-gray-800 mb-4">Dream Journal</h2>
-        <p className="text-lg text-gray-600">
+        <h2 className="text-4xl font-bold text-white mb-4">Dream Journal</h2>
+        <p className="text-lg text-white">
           Capture the mysteries of your subconscious mind 🌙
         </p>
       </div>
 
       {/* Month Navigation */}
-      <div className="flex items-center justify-between mb-8 bg-gradient-to-r from-indigo-100 to-purple-100 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-indigo-200">
+      {/*<div className="flex items-center justify-between mb-8 bg-gradient-to-r from-indigo-100 to-purple-100 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-indigo-200">*/}
+      <div className="flex items-center justify-between mb-8 bg-white/10 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-white/10">
+
         <button
           onClick={() => navigateMonth('prev')}
-          className="px-4 py-2 bg-gradient-to-r from-indigo-400 to-purple-400 text-white rounded-lg hover:shadow-lg transition-all duration-200"
+          className="px-4 py-2 bg-gradient-to-r from-black to-gray-500 text-white rounded-lg hover:shadow-lg transition-all duration-200"
         >
           ← Previous
         </button>
         
-        <h3 className="text-2xl font-bold text-gray-800">
+        <h3 className="text-2xl font-bold text-black">
           {monthNames[currentMonth]} {currentYear}
         </h3>
         
         <button
           onClick={() => navigateMonth('next')}
-          className="px-4 py-2 bg-gradient-to-r from-indigo-400 to-purple-400 text-white rounded-lg hover:shadow-lg transition-all duration-200"
+          className="px-4 py-2 bg-gradient-to-r from-gray-500 to-black text-white rounded-lg hover:shadow-lg transition-all duration-200"
         >
           Next →
         </button>
@@ -157,10 +160,10 @@ const DreamLog: React.FC = () => {
       <div className="grid lg:grid-cols-3 gap-8">
         {/* Calendar */}
         <div className="lg:col-span-2">
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/10">
             {/* Dream type options */}
             <div className="mb-6">
-              <h4 className="font-semibold text-gray-800 mb-4">Select dream type:</h4>
+              <h4 className="font-semibold text-white mb-4">Select dream type:</h4>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 {dreamTypes.map(dream => (
                   <div
@@ -173,7 +176,7 @@ const DreamLog: React.FC = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-gray-600 mt-2">
+              <p className="text-sm text-white mt-2">
                 💡 Click on a day below, then select a dream type and add notes
               </p>
             </div>
@@ -181,7 +184,7 @@ const DreamLog: React.FC = () => {
             {/* Days of week header */}
             <div className="grid grid-cols-7 gap-2 mb-4">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                <div key={day} className="text-center font-semibold text-gray-600 py-2">
+                <div key={day} className="text-center font-semibold text-white py-2">
                   {day}
                 </div>
               ))}
@@ -208,7 +211,10 @@ const DreamLog: React.FC = () => {
                     className={`aspect-square rounded-lg flex flex-col items-center justify-center text-sm font-medium transition-all duration-200 hover:scale-105 cursor-pointer ${
                       dreamType 
                         ? `${dreamType.color} text-white shadow-lg` 
-                        : 'bg-gradient-to-br from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-600'
+                        
+                        : 'bg-white/10 hover:bg-white/20 text-white'
+                        
+
                     } ${isToday ? 'ring-2 ring-indigo-400' : ''} ${isSelected ? 'ring-2 ring-purple-400' : ''}`}
                   >
                     <span className="text-xs mb-1">{day}</span>
@@ -225,8 +231,8 @@ const DreamLog: React.FC = () => {
 
             {/* Selected date dream options */}
             {selectedDate && (
-              <div className="mt-6 p-4 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl border border-indigo-200">
-                <h4 className="font-semibold text-gray-800 mb-3">
+              <div className="mt-6 p-4 bg-white/10 rounded-xl border border-white/10 backdrop-blur-sm">
+                <h4 className="font-semibold text-white mb-3">
                   Dreams for {new Date(selectedDate).toLocaleDateString()}:
                 </h4>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mb-4">
@@ -237,7 +243,7 @@ const DreamLog: React.FC = () => {
                         key={dream.name}
                         onClick={() => handleDreamSelect(parseInt(selectedDate.split('-')[2]), dream.name)}
                         className={`${
-                          isSelected ? dream.color + ' text-white shadow-lg scale-105' : 'bg-white text-gray-700 hover:bg-gray-50'
+                          isSelected ? dream.color + ' text-black shadow-lg scale-105' : 'bg-white-10 text-white hover:bg-gray-50'
                         } rounded-lg p-3 text-center transition-all duration-200 hover:scale-105 border-2 ${
                           isSelected ? 'border-transparent' : 'border-gray-200'
                         }`}
@@ -251,7 +257,7 @@ const DreamLog: React.FC = () => {
                 
                 {/* Dream note */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-white mb-2">
                     Dream Details (Optional):
                   </label>
                   <textarea
@@ -259,7 +265,8 @@ const DreamLog: React.FC = () => {
                     onChange={(e) => setDreamNote(e.target.value)}
                     onBlur={() => handleNoteUpdate(dreamNote)}
                     placeholder="Describe your dream, symbols, feelings, or anything memorable..."
-                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-400 focus:border-transparent resize-none"
+                    
+                    className="w-full p-3 border border-white/10 bg-white/10 rounded-lg focus:ring-2 focus:ring-white/20 focus:border-transparent resize-none text-white placeholder-white/50"
                     rows={3}
                   />
                 </div>
@@ -271,8 +278,8 @@ const DreamLog: React.FC = () => {
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Dream Legend */}
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
-            <h4 className="font-semibold text-gray-800 mb-4 flex items-center">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
               <Moon className="w-5 h-5 mr-2 text-indigo-500" />
               Dream Types
             </h4>
@@ -280,7 +287,7 @@ const DreamLog: React.FC = () => {
               {dreamTypes.map(dream => (
                 <div key={dream.name} className="flex items-center space-x-3">
                   <div className={`w-4 h-4 ${dream.color} rounded`} />
-                  <span className="text-sm text-gray-700">{dream.emoji} {dream.name}</span>
+                  <span className="text-sm text-white">{dream.emoji} {dream.name}</span>
                 </div>
               ))}
             </div>
@@ -288,8 +295,8 @@ const DreamLog: React.FC = () => {
 
           {/* Selected Date Info */}
           {selectedDate && dreamData[selectedDate] && (
-            <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
-              <h4 className="font-semibold text-gray-800 mb-4">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
+              <h4 className="font-semibold text-white mb-4">
                 {new Date(selectedDate).toLocaleDateString('en-US', { 
                   weekday: 'long', 
                   year: 'numeric', 
@@ -301,42 +308,42 @@ const DreamLog: React.FC = () => {
                 <div className="text-4xl mb-2">
                   {dreamTypes.find(d => d.name === dreamData[selectedDate].type)?.emoji}
                 </div>
-                <p className="text-lg font-medium text-gray-800">
+                <p className="text-lg font-medium text-white">
                   {dreamData[selectedDate].type} Dream
                 </p>
-                <p className="text-sm text-gray-600 mt-2">
+                <p className="text-sm text-white mt-2">
                   Logged at {new Date(dreamData[selectedDate].timestamp).toLocaleTimeString()}
                 </p>
               </div>
               {dreamData[selectedDate].note && (
                 <div className="bg-indigo-50 p-3 rounded-lg border border-indigo-200">
-                  <p className="text-sm text-gray-700 italic">"{dreamData[selectedDate].note}"</p>
+                  <p className="text-sm text-white italic">"{dreamData[selectedDate].note}"</p>
                 </div>
               )}
             </div>
           )}
 
           {/* Statistics */}
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
-            <h4 className="font-semibold text-gray-800 mb-4 flex items-center">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
               <Stars className="w-5 h-5 mr-2 text-yellow-500" />
               Dream Stats
             </h4>
             <div className="space-y-3">
               <div className="text-center">
-                <p className="text-sm text-gray-600">Dreams Logged</p>
+                <p className="text-sm text-white">Dreams Logged</p>
                 <p className="text-2xl font-bold text-indigo-600">{totalEntries}</p>
               </div>
               <div className="text-center">
-                <p className="text-sm text-gray-600">Recall Rate</p>
+                <p className="text-sm text-white">Recall Rate</p>
                 <p className="text-2xl font-bold text-purple-600">{recallRate}%</p>
               </div>
               {mostCommonDream && (
                 <div className="text-center">
-                  <p className="text-sm text-gray-600">Most Common</p>
+                  <p className="text-sm text-white">Most Common</p>
                   <div className="flex items-center justify-center space-x-2">
                     <span className="text-2xl">{dreamTypes.find(d => d.name === mostCommonDream)?.emoji}</span>
-                    <span className="font-bold text-gray-800">{mostCommonDream}</span>
+                    <span className="font-bold text-white">{mostCommonDream}</span>
                   </div>
                 </div>
               )}
@@ -344,10 +351,10 @@ const DreamLog: React.FC = () => {
           </div>
 
           {/* Dream Tip */}
-          <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl p-6 border border-purple-200">
+          <div className="bg-gradient-to-br from-white-10 to-white-10 rounded-2xl p-6 border border-purple-200">
             <div className="flex items-center mb-3">
-              <Cloud className="w-5 h-5 mr-2 text-purple-600" />
-              <h4 className="font-semibold text-purple-800">Dream Tip</h4>
+              <Cloud className="w-5 h-5 mr-2 text-purple-400" />
+              <h4 className="font-semibold text-purple-400">Dream Tip</h4>
             </div>
             <p className="text-purple-700 text-sm">
               Keep a dream journal by your bed! Recording dreams immediately upon waking 

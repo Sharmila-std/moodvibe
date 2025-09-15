@@ -108,30 +108,30 @@ const AnxietyLog: React.FC = () => {
   const calmPercentage = totalEntries > 0 ? Math.round((lowAnxietyDays / totalEntries) * 100) : 0;
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="w-full mx-auto relative anxiety-log-bg">
       <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold text-gray-800 mb-4">Anxiety Tracker</h2>
-        <p className="text-lg text-gray-600">
+        <h2 className="text-4xl font-bold text-white mb-4">Anxiety Tracker</h2>
+        <p className="text-lg text-white">
           Monitor your anxiety levels and find patterns 🧠
         </p>
       </div>
 
       {/* Month Navigation */}
-      <div className="flex items-center justify-between mb-8 bg-white/60 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
+      <div className="flex items-center justify-between mb-8 bg-white/4 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
         <button
           onClick={() => navigateMonth('prev')}
-          className="px-4 py-2 bg-gradient-to-r from-purple-400 to-indigo-400 text-white rounded-lg hover:shadow-lg transition-all duration-200"
+          className="px-4 py-2 bg-gradient-to-r from-black to-gray/100 text-white rounded-lg hover:shadow-lg transition-all duration-200"
         >
           ← Previous
         </button>
         
-        <h3 className="text-2xl font-bold text-gray-800">
+        <h3 className="text-2xl font-bold text-white">
           {monthNames[currentMonth]} {currentYear}
         </h3>
         
         <button
           onClick={() => navigateMonth('next')}
-          className="px-4 py-2 bg-gradient-to-r from-purple-400 to-indigo-400 text-white rounded-lg hover:shadow-lg transition-all duration-200"
+          className="px-4 py-2 bg-gradient-to-r from-gray-400 to-black text-white rounded-lg hover:shadow-lg transition-all duration-200"
         >
           Next →
         </button>
@@ -140,10 +140,10 @@ const AnxietyLog: React.FC = () => {
       <div className="grid lg:grid-cols-3 gap-8">
         {/* Calendar */}
         <div className="lg:col-span-2">
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+          <div className="bg-white/4 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
             {/* Anxiety level options */}
             <div className="mb-6">
-              <h4 className="font-semibold text-gray-800 mb-4">Select anxiety level:</h4>
+              <h4 className="font-semibold text-white mb-4">Select anxiety level:</h4>
               <div className="grid grid-cols-5 gap-2">
                 {anxietyLevels.map(level => (
                   <div
@@ -155,7 +155,7 @@ const AnxietyLog: React.FC = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-gray-600 mt-2">
+              <p className="text-sm text-white mt-2">
                 💡 Click on a day below, then click on an anxiety level to log it
               </p>
             </div>
@@ -163,7 +163,7 @@ const AnxietyLog: React.FC = () => {
             {/* Days of week header */}
             <div className="grid grid-cols-7 gap-2 mb-4">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                <div key={day} className="text-center font-semibold text-gray-600 py-2">
+                <div key={day} className="text-center font-semibold text-white py-2">
                   {day}
                 </div>
               ))}
@@ -190,7 +190,7 @@ const AnxietyLog: React.FC = () => {
                     className={`aspect-square rounded-lg flex flex-col items-center justify-center text-sm font-medium transition-all duration-200 hover:scale-105 cursor-pointer ${
                       anxietyLevel 
                         ? `${anxietyLevel.color} text-white shadow-lg` 
-                        : 'bg-gray-100 hover:bg-gray-200 text-gray-600'
+                        : 'bg-white/10 hover:bg-white/20 text-white'
                     } ${isToday ? 'ring-2 ring-purple-400' : ''} ${isSelected ? 'ring-2 ring-blue-400' : ''}`}
                   >
                     <span className="text-xs mb-1">{day}</span>
@@ -204,8 +204,8 @@ const AnxietyLog: React.FC = () => {
 
             {/* Selected date anxiety options */}
             {selectedDate && (
-              <div className="mt-6 p-4 bg-purple-50 rounded-xl border border-purple-200">
-                <h4 className="font-semibold text-gray-800 mb-3">
+              <div className="mt-6 p-4 bg-white/10 rounded-xl border border-purple-200">
+                <h4 className="font-semibold text-white mb-3">
                   Anxiety level for {new Date(selectedDate).toLocaleDateString()}:
                 </h4>
                 <div className="grid grid-cols-5 gap-2">
@@ -216,7 +216,7 @@ const AnxietyLog: React.FC = () => {
                         key={level.name}
                         onClick={() => handleAnxietySelect(parseInt(selectedDate.split('-')[2]), level.name)}
                         className={`${
-                          isSelected ? level.color + ' text-white shadow-lg scale-105' : 'bg-white text-gray-700 hover:bg-gray-50'
+                          isSelected ? level.color + ' text-white shadow-lg scale-105' : 'bg-white/20 text-gray-100 hover:bg-white/30'
                         } rounded-lg p-3 text-center transition-all duration-200 hover:scale-105 border-2 ${
                           isSelected ? 'border-transparent' : 'border-gray-200'
                         }`}
@@ -235,8 +235,8 @@ const AnxietyLog: React.FC = () => {
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Anxiety Legend */}
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
-            <h4 className="font-semibold text-gray-800 mb-4 flex items-center">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
               <Brain className="w-5 h-5 mr-2 text-purple-500" />
               Anxiety Levels
             </h4>
@@ -244,7 +244,7 @@ const AnxietyLog: React.FC = () => {
               {anxietyLevels.map(level => (
                 <div key={level.name} className="flex items-center space-x-3">
                   <div className={`w-4 h-4 ${level.color} rounded`} />
-                  <span className="text-sm text-gray-700">{level.emoji} {level.name}</span>
+                  <span className="text-sm text-white">{level.emoji} {level.name}</span>
                 </div>
               ))}
             </div>
@@ -252,8 +252,8 @@ const AnxietyLog: React.FC = () => {
 
           {/* Selected Date Info */}
           {selectedDate && anxietyData[selectedDate] && (
-            <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
-              <h4 className="font-semibold text-gray-800 mb-4">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+              <h4 className="font-semibold text-white mb-4">
                 {new Date(selectedDate).toLocaleDateString('en-US', { 
                   weekday: 'long', 
                   year: 'numeric', 
@@ -265,10 +265,10 @@ const AnxietyLog: React.FC = () => {
                 <div className="text-4xl mb-2">
                   {anxietyLevels.find(l => l.name === anxietyData[selectedDate].level)?.emoji}
                 </div>
-                <p className="text-lg font-medium text-gray-800">
+                <p className="text-lg font-medium text-white">
                   {anxietyData[selectedDate].level} Anxiety
                 </p>
-                <p className="text-sm text-gray-600 mt-2">
+                <p className="text-sm text-white mt-2">
                   Logged at {new Date(anxietyData[selectedDate].timestamp).toLocaleTimeString()}
                 </p>
               </div>
@@ -276,38 +276,38 @@ const AnxietyLog: React.FC = () => {
           )}
 
           {/* Statistics */}
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
-            <h4 className="font-semibold text-gray-800 mb-4 flex items-center">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
               <TrendingDown className="w-5 h-5 mr-2 text-green-500" />
               Anxiety Stats
             </h4>
             <div className="space-y-3">
               <div className="text-center">
-                <p className="text-sm text-gray-600">Days Tracked</p>
-                <p className="text-2xl font-bold text-purple-600">{totalEntries}</p>
+                <p className="text-sm text-white">Days Tracked</p>
+                <p className="text-2xl font-bold text-purple-900">{totalEntries}</p>
               </div>
               <div className="text-center">
-                <p className="text-sm text-gray-600">Calm Days</p>
-                <p className="text-2xl font-bold text-green-600">{lowAnxietyDays}</p>
+                <p className="text-sm text-white">Calm Days</p>
+                <p className="text-2xl font-bold text-green-900">{lowAnxietyDays}</p>
               </div>
               <div className="text-center">
-                <p className="text-sm text-gray-600">Calm Rate</p>
-                <p className="text-2xl font-bold text-blue-600">{calmPercentage}%</p>
+                <p className="text-sm text-white">Calm Rate</p>
+                <p className="text-2xl font-bold text-blue-900">{calmPercentage}%</p>
               </div>
               <div className="text-center">
-                <p className="text-sm text-gray-600">Avg. Intensity</p>
-                <p className="text-2xl font-bold text-orange-600">{averageIntensity}/4</p>
+                <p className="text-sm text-white">Avg. Intensity</p>
+                <p className="text-2xl font-bold text-orange-400">{averageIntensity}/4</p>
               </div>
             </div>
           </div>
 
           {/* Coping Tip */}
-          <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-6 border border-blue-200">
+          <div className="bg-white/10 rounded-2xl p-6 border border-blue-200">
             <div className="flex items-center mb-3">
-              <Shield className="w-5 h-5 mr-2 text-blue-600" />
-              <h4 className="font-semibold text-blue-800">Coping Tip</h4>
+              <Shield className="w-5 h-5 mr-2 text-white" />
+              <h4 className="font-semibold text-white">Coping Tip</h4>
             </div>
-            <p className="text-blue-700 text-sm">
+            <p className="text-white text-sm">
               Try the 4-7-8 breathing technique: Inhale for 4, hold for 7, exhale for 8. 
               This can help reduce anxiety in the moment. 💙
             </p>
