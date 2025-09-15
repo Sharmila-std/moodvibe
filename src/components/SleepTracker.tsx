@@ -124,51 +124,53 @@ const SleepTracker: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="w-full min-h-screen sleep-log-bg relative">
       <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold text-gray-800 mb-4">Sleep Tracker</h2>
-        <p className="text-lg text-gray-600">
+        <h2 className="text-4xl font-bold text-white mb-4">Sleep Tracker</h2>
+        <p className="text-lg text-white">
           Monitor your sleep patterns for better rest 💤
         </p>
       </div>
 
       {/* Month Navigation */}
-      <div className="flex items-center justify-between mb-8 bg-gradient-to-r from-blue-100 to-indigo-100 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-blue-200">
+      <div className="flex items-center justify-between mb-8 bg-white/10 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-white/10">
+
         <button
           onClick={() => navigateMonth('prev')}
-          className="px-4 py-2 bg-gradient-to-r from-blue-400 to-indigo-400 text-white rounded-lg hover:shadow-lg transition-all duration-200"
+          className="px-4 py-2 bg-gradient-to-r from-black to-gray-500 text-white rounded-lg hover:shadow-lg transition-all duration-200"
         >
           ← Previous
         </button>
         
-        <h3 className="text-2xl font-bold text-gray-800">
+        <h3 className="text-2xl font-bold text-white">
           {monthNames[currentMonth]} {currentYear}
         </h3>
         
         <button
           onClick={() => navigateMonth('next')}
-          className="px-4 py-2 bg-gradient-to-r from-blue-400 to-indigo-400 text-white rounded-lg hover:shadow-lg transition-all duration-200"
+          className="px-4 py-2 bg-gradient-to-r from-gray-500 to-black text-white rounded-lg hover:shadow-lg transition-all duration-200"
         >
           Next →
         </button>
       </div>
 
+
       <div className="grid lg:grid-cols-3 gap-8">
         {/* Calendar */}
         <div className="lg:col-span-2">
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
             {/* Sleep hours color legend */}
             <div className="mb-6">
-              <h4 className="font-semibold text-gray-800 mb-4">Sleep Duration Legend:</h4>
+              <h4 className="font-semibold text-white mb-4">Sleep Duration Legend:</h4>
               <div className="grid grid-cols-6 md:grid-cols-13 gap-1 mb-4">
                 {Array.from({ length: 13 }, (_, i) => (
                   <div key={i} className="text-center">
                     <div className={`w-8 h-8 ${sleepColors[i as keyof typeof sleepColors]} rounded mb-1 mx-auto`} />
-                    <span className="text-xs text-gray-600">{i}h</span>
+                    <span className="text-xs text-white">{i}h</span>
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-white">
                 💡 Click on a day to log sleep hours. Optimal sleep: 7-9 hours
               </p>
             </div>
@@ -176,7 +178,7 @@ const SleepTracker: React.FC = () => {
             {/* Days of week header */}
             <div className="grid grid-cols-7 gap-2 mb-4">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                <div key={day} className="text-center font-semibold text-gray-600 py-2">
+                <div key={day} className="text-center font-semibold text-white py-2">
                   {day}
                 </div>
               ))}
@@ -200,11 +202,12 @@ const SleepTracker: React.FC = () => {
                     onClick={() => setSelectedDate(isSelected ? null : dateString)}
                     className={`aspect-square rounded-lg flex flex-col items-center justify-center text-sm font-medium transition-all duration-200 hover:scale-105 cursor-pointer ${
                       hours > 0 
-                        ? `${sleepColors[Math.min(hours, 12) as keyof typeof sleepColors]} text-white shadow-lg` 
-                        : 'bg-gradient-to-br from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-600'
+                        ? `${sleepColors[Math.min(hours, 12) as keyof typeof sleepColors]} text-white shadow-lg`
+                        : 'bg-white/10 hover:bg-white/20 text-white' 
+                        
                     } ${isToday ? 'ring-2 ring-blue-400' : ''} ${isSelected ? 'ring-2 ring-purple-400' : ''}`}
                   >
-                    <span className="text-xs mb-1">{day}</span>
+                    <span className="text-xs mb-1 ">{day}</span>
                     {hours > 0 && (
                       <span className="text-xs font-bold">{hours}h</span>
                     )}
@@ -215,13 +218,13 @@ const SleepTracker: React.FC = () => {
 
             {/* Sleep input for selected date */}
             {selectedDate && (
-              <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
-                <h4 className="font-semibold text-gray-800 mb-4">
+              <div className="mt-6 p-4 bg-white/10 rounded-xl border border-white/10 backdrop-blur-sm">
+                <h4 className="font-semibold text-white mb-4">
                   Sleep for {new Date(selectedDate).toLocaleDateString()}:
                 </h4>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-white mb-2">
                       Hours of Sleep: {sleepHours}h
                     </label>
                     <input
@@ -233,7 +236,7 @@ const SleepTracker: React.FC = () => {
                       onChange={(e) => setSleepHours(parseFloat(e.target.value))}
                       className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
                     />
-                    <div className="flex justify-between text-xs text-gray-500 mt-1">
+                    <div className="flex justify-between text-xs text-white mt-1">
                       <span>0h</span>
                       <span>6h</span>
                       <span>12h</span>
@@ -249,12 +252,15 @@ const SleepTracker: React.FC = () => {
                     </div>
                   )}
                   
+
                   <button
                     onClick={() => handleSleepUpdate(sleepHours)}
-                    className="w-full bg-gradient-to-r from-blue-500 to-indigo-500 text-white py-2 rounded-lg hover:from-blue-600 hover:to-indigo-600 transition-all duration-200"
+                    className="w-full bg-gray-800 text-white py-2 rounded-lg hover:bg-gray-900 transition-all duration-200"
                   >
                     Save Sleep Hours
                   </button>
+
+                  
                 </div>
               </div>
             )}
@@ -264,34 +270,34 @@ const SleepTracker: React.FC = () => {
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Sleep Quality Guide */}
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
-            <h4 className="font-semibold text-gray-800 mb-4 flex items-center">
-              <Moon className="w-5 h-5 mr-2 text-blue-500" />
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
+              <Moon className="w-5 h-5 mr-2 text-white" />
               Sleep Quality
             </h4>
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-red-600">Poor (0-4h)</span>
+                <span className="text-sm text-white">Poor (0-4h)</span>
                 <span>😴</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-orange-600">Low (5-6h)</span>
+                <span className="text-sm text-white">Low (5-6h)</span>
                 <span>😪</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-yellow-600">Fair (6-7h)</span>
+                <span className="text-sm text-white">Fair (6-7h)</span>
                 <span>😐</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-green-600">Good (7-9h)</span>
+                <span className="text-sm text-white">Good (7-9h)</span>
                 <span>😌</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-blue-600">Great (9-10h)</span>
+                <span className="text-sm text-white">Great (9-10h)</span>
                 <span>😊</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-purple-600">Too Much (10h+)</span>
+                <span className="text-sm text-white">Too Much (10h+)</span>
                 <span>😵</span>
               </div>
             </div>
@@ -299,8 +305,8 @@ const SleepTracker: React.FC = () => {
 
           {/* Selected Date Info */}
           {selectedDate && sleepData[selectedDate] && (
-            <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
-              <h4 className="font-semibold text-gray-800 mb-4">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
+              <h4 className="font-semibold text-white mb-4">
                 {new Date(selectedDate).toLocaleDateString('en-US', { 
                   weekday: 'long', 
                   year: 'numeric', 
@@ -312,7 +318,7 @@ const SleepTracker: React.FC = () => {
                 <div className="text-4xl mb-2">
                   {getSleepQuality(sleepData[selectedDate]).emoji}
                 </div>
-                <p className="text-lg font-medium text-gray-800">
+                <p className="text-lg font-medium text-white">
                   {sleepData[selectedDate]} hours
                 </p>
                 <p className={`text-sm font-semibold mt-2 ${getSleepQuality(sleepData[selectedDate]).color}`}>
@@ -323,27 +329,27 @@ const SleepTracker: React.FC = () => {
           )}
 
           {/* Statistics */}
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
-            <h4 className="font-semibold text-gray-800 mb-4 flex items-center">
-              <TrendingUp className="w-5 h-5 mr-2 text-green-500" />
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
+              <TrendingUp className="w-5 h-5 mr-2 text-white" />
               Sleep Stats
             </h4>
             <div className="space-y-3">
               <div className="text-center">
-                <p className="text-sm text-gray-600">Days Tracked</p>
-                <p className="text-2xl font-bold text-blue-600">{totalEntries}</p>
+                <p className="text-sm text-white">Days Tracked</p>
+                <p className="text-2xl font-bold text-white">{totalEntries}</p>
               </div>
               <div className="text-center">
-                <p className="text-sm text-gray-600">Avg. Sleep</p>
-                <p className="text-2xl font-bold text-purple-600">{averageSleep}h</p>
+                <p className="text-sm text-white">Avg. Sleep</p>
+                <p className="text-2xl font-bold text-white">{averageSleep}h</p>
               </div>
               <div className="text-center">
-                <p className="text-sm text-gray-600">Optimal Nights</p>
-                <p className="text-2xl font-bold text-green-600">{optimalDays}</p>
+                <p className="text-sm text-white">Optimal Nights</p>
+                <p className="text-2xl font-bold text-white">{optimalDays}</p>
               </div>
               <div className="text-center">
-                <p className="text-sm text-gray-600">Optimal Rate</p>
-                <p className="text-2xl font-bold text-orange-600">{optimalPercentage}%</p>
+                <p className="text-sm text-white">Optimal Rate</p>
+                <p className="text-2xl font-bold text-white">{optimalPercentage}%</p>
               </div>
             </div>
           </div>

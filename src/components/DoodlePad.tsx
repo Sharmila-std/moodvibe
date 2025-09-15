@@ -148,10 +148,10 @@ const DoodlePad: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto doodle-log-bg">
       <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold text-gray-800 mb-4">Doodle Pad</h2>
-        <p className="text-lg text-gray-600">
+        <h2 className="text-4xl font-bold text-white mb-4">Doodle Pad</h2>
+        <p className="text-lg text-white">
           Express your creativity with colors and sketches 🎨
         </p>
       </div>

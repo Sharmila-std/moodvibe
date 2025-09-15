@@ -132,40 +132,43 @@ const HabitTracker: React.FC = () => {
   const currentStreak = getCurrentStreak();
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="w-full min-h-screen habit-log-bg relative">
       <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold text-gray-800 mb-4">Habit Tracker</h2>
-        <p className="text-lg text-gray-600">
+        <h2 className="text-4xl font-bold text-white mb-4">Habit Tracker</h2>
+        <p className="text-lg text-white">
           Build positive habits one day at a time ✅
         </p>
       </div>
 
       {/* Streak Banner */}
-      <div className="bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 rounded-2xl p-6 mb-8 text-white text-center shadow-lg">
-        <div className="flex items-center justify-center space-x-3 mb-2">
-          <span className="text-3xl">🔥</span>
-          <h3 className="text-2xl font-bold">{currentStreak} Day Streak!</h3>
-          <span className="text-3xl">🔥</span>
-        </div>
-        <p className="text-white/90">Keep building those healthy habits!</p>
+      <div className="bg-white/10 rounded-2xl p-6 mb-8 text-white text-center shadow-lg">
+      <div className="flex items-center justify-center space-x-3 mb-2">
+        <span className="text-3xl">🔥</span>
+        <h3 className="text-2xl font-bold">{currentStreak} Day Streak!</h3>
+        <span className="text-3xl">🔥</span>
       </div>
+      <p className="text-white/90">Keep building those healthy habits!</p>
+    </div>
+
 
       {/* Month Navigation */}
-      <div className="flex items-center justify-between mb-8 bg-white/60 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
+      <div className="flex items-center justify-between mb-8 bg-white/10 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
         <button
           onClick={() => navigateMonth('prev')}
-          className="px-4 py-2 bg-gradient-to-r from-green-400 to-emerald-400 text-white rounded-lg hover:shadow-lg transition-all duration-200"
+          className="px-4 py-2 bg-gradient-to-r from-black to-gray-500 text-white rounded-lg hover:shadow-lg transition-all duration-200"
+          
         >
           ← Previous
         </button>
         
-        <h3 className="text-2xl font-bold text-gray-800">
+        <h3 className="text-2xl font-bold text-white">
           {monthNames[currentMonth]} {currentYear}
         </h3>
         
         <button
           onClick={() => navigateMonth('next')}
-          className="px-4 py-2 bg-gradient-to-r from-green-400 to-emerald-400 text-white rounded-lg hover:shadow-lg transition-all duration-200"
+          className="px-4 py-2 bg-gradient-to-r from-gray-500 to-black text-white rounded-lg hover:shadow-lg transition-all duration-200"
+          
         >
           Next →
         </button>
@@ -174,10 +177,10 @@ const HabitTracker: React.FC = () => {
       <div className="grid lg:grid-cols-3 gap-8">
         {/* Calendar */}
         <div className="lg:col-span-2">
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
             {/* Habit legend */}
             <div className="mb-6">
-              <h4 className="font-semibold text-gray-800 mb-4">Daily Habits:</h4>
+              <h4 className="font-semibold text-white mb-4">Daily Habits:</h4>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 {habits.map(habit => (
                   <div
@@ -189,7 +192,7 @@ const HabitTracker: React.FC = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-gray-600 mt-2">
+              <p className="text-sm text-white mt-2">
                 💡 Click on a day to check/uncheck habits
               </p>
             </div>
@@ -197,7 +200,7 @@ const HabitTracker: React.FC = () => {
             {/* Days of week header */}
             <div className="grid grid-cols-7 gap-2 mb-4">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                <div key={day} className="text-center font-semibold text-gray-600 py-2">
+                <div key={day} className="text-center font-semibold text-white py-2">
                   {day}
                 </div>
               ))}
@@ -224,10 +227,10 @@ const HabitTracker: React.FC = () => {
                       completionRate === 100 ? 'bg-gradient-to-br from-green-400 to-emerald-400 text-white shadow-lg' :
                       completionRate >= 50 ? 'bg-gradient-to-br from-yellow-300 to-orange-300 text-white shadow-md' :
                       completionRate > 0 ? 'bg-gradient-to-br from-orange-200 to-red-200 text-gray-700' :
-                      'bg-gray-100 hover:bg-gray-200 text-gray-600'
+                      'bg-white-10 hover:bg-white-20 text-white'
                     } ${isToday ? 'ring-2 ring-green-400' : ''} ${isSelected ? 'ring-2 ring-purple-400' : ''}`}
                   >
-                    <span className="text-xs mb-1">{day}</span>
+                    <span className="text-xs mb-1 text-white">{day}</span>
                     <div className="text-xs">
                       {dayHabits.length}/{habits.length}
                     </div>
@@ -253,49 +256,49 @@ const HabitTracker: React.FC = () => {
             </div>
 
             {/* Habit checklist for selected date */}
-            {selectedDate && (
-              <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
-                <h4 className="font-semibold text-gray-800 mb-4">
-                  Habits for {new Date(selectedDate).toLocaleDateString()}:
-                </h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {habits.map(habit => {
-                    const isCompleted = habitData[selectedDate]?.includes(habit.id);
-                    return (
-                      <button
-                        key={habit.id}
-                        onClick={() => handleHabitToggle(selectedDate, habit.id)}
-                        className={`${
-                          isCompleted 
-                            ? `bg-gradient-to-r ${habit.color} text-white shadow-lg scale-105` 
-                            : 'bg-white text-gray-700 hover:bg-gray-50'
-                        } rounded-lg p-3 text-left transition-all duration-200 hover:scale-105 border-2 ${
-                          isCompleted ? 'border-transparent' : 'border-gray-200'
-                        } flex items-center space-x-3`}
-                      >
-                        <div className="text-2xl">{habit.emoji}</div>
-                        <div>
-                          <div className="font-medium">{habit.name}</div>
-                          {isCompleted && (
-                            <div className="flex items-center space-x-1 text-sm">
-                              <CheckCircle className="w-4 h-4" />
-                              <span>Completed!</span>
-                            </div>
-                          )}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-                
-                {selectedDate && habitData[selectedDate]?.length === habits.length && (
-                  <div className="mt-4 text-center">
-                    <div className="text-4xl mb-2">🎉</div>
-                    <p className="text-green-700 font-semibold">Perfect Day! All habits completed!</p>
-                  </div>
-                )}
+          {selectedDate && (
+            <div className="mt-6 p-4 bg-white/10 rounded-xl border border-white/10 backdrop-blur-sm">
+              <h4 className="font-semibold text-white mb-4">
+                Habits for {new Date(selectedDate).toLocaleDateString()}:
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {habits.map(habit => {
+                  const isCompleted = habitData[selectedDate]?.includes(habit.id);
+                  return (
+                    <button
+                      key={habit.id}
+                      onClick={() => handleHabitToggle(selectedDate, habit.id)}
+                      className={`${
+                        isCompleted 
+                          ? `bg-gradient-to-r ${habit.color} text-white shadow-lg scale-105` 
+                          : 'bg-white/10 text-white hover:bg-white/20'
+                      } rounded-lg p-3 text-left transition-all duration-200 hover:scale-105 border-2 ${
+                        isCompleted ? 'border-transparent' : 'border-white/20'
+                      } flex items-center space-x-3`}
+                    >
+                      <div className="text-2xl">{habit.emoji}</div>
+                      <div>
+                        <div className="font-medium text-white">{habit.name}</div>
+                        {isCompleted && (
+                          <div className="flex items-center space-x-1 text-sm text-white">
+                            <CheckCircle className="w-4 h-4" />
+                            <span>Completed!</span>
+                          </div>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
-            )}
+              
+              {selectedDate && habitData[selectedDate]?.length === habits.length && (
+                <div className="mt-4 text-center">
+                  <div className="text-4xl mb-2">🎉</div>
+                  <p className="text-white font-semibold">Perfect Day! All habits completed!</p>
+                </div>
+              )}
+            </div>
+          )}
           </div>
         </div>
 
@@ -303,8 +306,8 @@ const HabitTracker: React.FC = () => {
         <div className="space-y-6">
           {/* Selected Date Info */}
           {selectedDate && habitData[selectedDate] && (
-            <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
-              <h4 className="font-semibold text-gray-800 mb-4">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+              <h4 className="font-semibold text-white mb-4">
                 {new Date(selectedDate).toLocaleDateString('en-US', { 
                   weekday: 'long', 
                   year: 'numeric', 
@@ -314,8 +317,8 @@ const HabitTracker: React.FC = () => {
               </h4>
               <div className="space-y-2">
                 <div className="text-center mb-4">
-                  <p className="text-sm text-gray-600">Completion Rate</p>
-                  <p className="text-3xl font-bold text-green-600">
+                  <p className="text-sm text-white">Completion Rate</p>
+                  <p className="text-3xl font-bold text-white">
                     {Math.round((habitData[selectedDate].length / habits.length) * 100)}%
                   </p>
                 </div>
@@ -325,8 +328,8 @@ const HabitTracker: React.FC = () => {
                     return (
                       <div key={habitId} className="flex items-center space-x-2">
                         <span className="text-lg">{habit?.emoji}</span>
-                        <span className="text-sm text-gray-700">{habit?.name}</span>
-                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <span className="text-sm text-white">{habit?.name}</span>
+                        <CheckCircle className="w-4 h-4 text-white" />
                       </div>
                     );
                   })}
@@ -336,30 +339,30 @@ const HabitTracker: React.FC = () => {
           )}
 
           {/* Statistics */}
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
-            <h4 className="font-semibold text-gray-800 mb-4 flex items-center">
-              <Target className="w-5 h-5 mr-2 text-green-500" />
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
+              <Target className="w-5 h-5 mr-2 text-white" />
               Habit Stats
             </h4>
             <div className="space-y-4">
               <div className="text-center">
-                <p className="text-sm text-gray-600">Current Streak</p>
-                <p className="text-2xl font-bold text-orange-600">{currentStreak} days</p>
+                <p className="text-sm text-white">Current Streak</p>
+                <p className="text-2xl font-bold text-white">{currentStreak} days</p>
               </div>
               <div className="text-center">
-                <p className="text-sm text-gray-600">Perfect Days</p>
-                <p className="text-2xl font-bold text-green-600">{perfectDays}</p>
+                <p className="text-sm text-white">Perfect Days</p>
+                <p className="text-2xl font-bold text-white">{perfectDays}</p>
               </div>
               <div className="text-center">
-                <p className="text-sm text-gray-600">Consistency Rate</p>
-                <p className="text-2xl font-bold text-blue-600">{consistencyRate}%</p>
+                <p className="text-sm text-white">Consistency Rate</p>
+                <p className="text-2xl font-bold text-white">{consistencyRate}%</p>
               </div>
             </div>
           </div>
 
           {/* Individual Habit Stats */}
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
-            <h4 className="font-semibold text-gray-800 mb-4 flex items-center">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
               <Award className="w-5 h-5 mr-2 text-yellow-500" />
               Habit Progress
             </h4>
@@ -372,9 +375,9 @@ const HabitTracker: React.FC = () => {
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center space-x-2">
                         <span className="text-lg">{habit.emoji}</span>
-                        <span className="text-sm font-medium text-gray-700">{habit.name}</span>
+                        <span className="text-sm font-medium text-white">{habit.name}</span>
                       </div>
-                      <span className="text-sm text-gray-600">{percentage}%</span>
+                      <span className="text-sm text-white">{percentage}%</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div 
@@ -389,15 +392,16 @@ const HabitTracker: React.FC = () => {
           </div>
 
           {/* Motivation */}
-          <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 border border-purple-200">
+          <div className="bg-white/10 rounded-2xl p-6 border border-purple-200">
+
             <div className="flex items-center mb-3">
-              <Calendar className="w-5 h-5 mr-2 text-purple-600" />
-              <h4 className="font-semibold text-purple-800">Motivation</h4>
+              <Calendar className="w-5 h-5 mr-2 text-white" />
+              <h4 className="font-semibold text-white">Motivation</h4>
             </div>
-            <p className="text-purple-700 text-sm">
+            <p className="text-white text-sm">
               "We are what we repeatedly do. Excellence, then, is not an act, but a habit." - Aristotle
             </p>
-            <p className="text-purple-600 text-sm mt-2">
+            <p className="text-white text-sm mt-2">
               Keep going! Every small step counts towards a healthier you! 💪
             </p>
           </div>

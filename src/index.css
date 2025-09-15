@@ -1,3 +1,87 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-image: url('https://i.pinimg.com/736x/19/5e/29/195e298387ed03b7c4068144de56a5b8.jpg');
+  background-size: cover;       /* Make sure it covers all space */
+  background-position: center;  /* Center the image */
+  background-repeat: no-repeat; /* No repeating tiles */
+}
+
+
+body {
+  background: url('https://i.pinimg.com/736x/d2/4e/c5/d24ec5ec5158ffc7105bcdda66830919.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+/* Add this to your index.css */
+.emoji-rain {
+  animation: emoji-fall linear forwards;
+}
+@keyframes emoji-fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0.7;
+  }
+}
+.mood-heatmap-bg {
+  background: url('https://i.pinimg.com/originals/11/c0/0c/11c00c702d268a5a7789e801f995fbcc.gif') no-repeat center center fixed;
+  background-size: cover;
+}
+.health-log-bg {
+  background: url('https://i.pinimg.com/originals/8f/5d/24/8f5d24447dc5bb0630323f8db9aaf5e2.gif') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+.anxiety-log-bg {
+  background: url('https://i.pinimg.com/originals/c2/44/5d/c2445dd759cf52be7e37d294c62d730e.gif') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+.dream-log-bg {
+  background: url('https://i.pinimg.com/originals/b5/b5/23/b5b523d4598af81dc09fb355897fa94f.gif') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+.sleep-log-bg {
+  background: url('https://i.pinimg.com/originals/bb/1d/b7/bb1db794711be321ab99b19b0b4a6bf1.gif') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+.habit-log-bg {
+  background: url('https://i.pinimg.com/originals/53/b3/1a/53b31a70f375639644a4d7e5770278f9.gif') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+.journal-log-bg {
+  background: url('https://i.pinimg.com/originals/bd/7c/0c/bd7c0cca1872e49c42b90beee03b4e24.gif') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+.doodle-log-bg {
+  background: url('https://i.pinimg.com/736x/a8/ef/3c/a8ef3c2d67a14e4c0439bfb7548ecd25.jpg') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+.happy-log-bg {
+  background: url('https://i.pinimg.com/1200x/ac/f1/7a/acf17afb3bb96e709d158d8a8d3d0131.jpg') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+.logo-log-bg {
+  background: url('https://i.pinimg.com/1200x/24/23/77/242377310a9a7fbe4c07f1fff02ca401.jpg') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+.joke-log-bg {
+  background: url('https://i.pinimg.com/736x/a2/85/e8/a285e819587e9eb1554058e8dfaba5f2.jpg') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 50vh;
+}
